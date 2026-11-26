@@ -484,11 +484,50 @@ h2 {
     align-items: center;
     justify-content: center;
     z-index: 9999;
+    overflow: hidden;
 }
 .lightbox-img {
     max-width: 90vw;
     max-height: 90vh;
     box-shadow: 0 0 20px #000;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    transition: transform 0.15s ease;
+}
+.lightbox-zoom-controls {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    z-index: 10003;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.65);
+}
+.lightbox-zoom-button {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #c2b59b;
+    border-radius: 8px;
+    background: rgba(194, 181, 155, 0.2);
+    color: #f5e9da;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+.lightbox-zoom-button:hover:not(:disabled) {
+    background: rgba(194, 181, 155, 0.7);
+}
+.lightbox-zoom-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+.lightbox-zoom-level {
+    min-width: 48px;
+    color: #f5e9da;
+    text-align: center;
 }
 .lightbox .close {
     position: absolute;
