@@ -426,10 +426,22 @@ h2 {
     margin-bottom: 4px;
 }
 
+.form-field {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-field small {
+    margin-top: 6px;
+    color: #bdbdac;
+    font-size: 0.82rem;
+}
+
 .contact-form input,
 .contact-form textarea {
     width: 100%;
-    border: none;
+    border: 2px solid transparent;
     border-radius: 8px;
     padding: 10px;
     font-size: 1rem;
@@ -437,6 +449,32 @@ h2 {
     color: #222;
     resize: vertical;
     box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #77776d;
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    opacity: 0.9;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #c2b59b;
+    box-shadow: 0 0 0 3px rgba(194, 181, 155, 0.25);
+}
+
+.form-honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
 }
 
 .contact-form button {

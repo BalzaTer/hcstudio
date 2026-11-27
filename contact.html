@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
     <title>Contact | H.C. Studio</title>
     <link rel="icon" type="image/x-icon" href="HC-logo.ico">
@@ -30,19 +30,28 @@
             Pour toute question, collaboration ou demande, merci d’utiliser le formulaire ou les coordonnées ci-dessous.
         </p>
         <form class="contact-form" action="https://formspree.io/f/movwprel" method="POST">
-            <label for="name">Nom :</label>
-            <input type="text" id="name" name="Nom" required>
+            <div class="form-field">
+                <label for="name">Nom</label>
+                <input type="text" id="name" name="Nom" placeholder="Votre nom" autocomplete="name" required>
+            </div>
 
-            <label for="email">Adresse mail :</label>
-            <input type="email" id="email" name="Email" required>
+            <div class="form-field">
+                <label for="email">Adresse mail</label>
+                <input type="email" id="email" name="Email" placeholder="vous@example.com" autocomplete="email" required>
+            </div>
 
-            <label for="subject">Sujet :</label>
-            <input type="text" id="subject" name="Sujet" required>
+            <div class="form-field">
+                <label for="subject">Sujet</label>
+                <input type="text" id="subject" name="_subject" placeholder="Objet de votre demande" required>
+            </div>
 
-            <label for="message">Message :</label>
-            <textarea id="message" name="Message" rows="6" required></textarea>
+            <div class="form-field">
+                <label for="message">Message</label>
+                <textarea id="message" name="Message" rows="6" placeholder="Écrivez votre message ici…" required></textarea>
+            </div>
 
-            <button type="submit" class="feature-btn">Envoyer</button>
+            <input type="text" name="_gotcha" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button type="submit" class="feature-btn">Envoyer le message</button>
         </form>
     </div>
     <footer class="footer">

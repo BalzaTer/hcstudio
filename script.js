@@ -39,6 +39,10 @@ document.addEventListener('DOMContentLoaded', function () {
     const lightboxDotsContainer = document.querySelector('.lightbox-dots');
     let lightboxDots = [];
 
+    if (!lightbox || !lightboxImg || !closeBtn || !arrowLeft || !arrowRight || !lightboxDotsContainer) {
+        return;
+    }
+
     carousels.forEach((carousel, idx) => {
         const images = carousel.querySelectorAll('.gallery-img');
         let index = 0;
